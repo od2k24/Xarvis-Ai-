@@ -1672,7 +1672,7 @@
 
           <div class="vcf-progress-card" id="vcf-progress-card" style="display:none; margin-top:20px;">
             <div class="vcf-progress-wave" id="vcf-progress-wave"></div>
-            <div class="vcf-progress-title">Xarvis is watching your video</div>
+            <div class="vcf-progress-title">Xarvis is listening to your video</div>
             <div class="vcf-progress-sub" id="vcf-progress-sub">Feel free to switch tabs — this keeps running in the background.</div>
             <div class="vcf-stage-track" id="vcf-stage-track"></div>
             <div class="vcf-progress-hint" id="vcf-progress-hint"></div>
@@ -1936,7 +1936,9 @@
 /* ══════════════════════════════════════════════
    CONFIG
 ══════════════════════════════════════════════ */
-var API_BASE = "https://xarvis-ai.onrender.com";
+var API_BASE = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ? "http://localhost:3001"
+  : "https://xarvis-ai.onrender.com";
 /* ══════════════════════════════════════════════
    EXISTING STATE (unchanged)
 ══════════════════════════════════════════════ */
@@ -2594,7 +2596,6 @@ function vcfRenderResults(clips, isDemo) {
     var score = Math.max(0, Math.min(100, Number(clip.attention_score) || 0));
     var confidence = Math.max(0, Math.min(100, Number(clip.confidence) || 0));
     var tsText = clip.start + ' – ' + clip.end;
-    var hookEsc = String(clip.hook || '').replace(/"/g, '&quot;');
 
     return (
       '<div class="vcf-card' + (isDemo ? ' demo' : '') + ' vcf-reveal" style="animation-delay:' + (i * 0.05) + 's">' +
@@ -2605,7 +2606,7 @@ function vcfRenderResults(clips, isDemo) {
         '<span class="vcf-type-badge">' + escHtml(typeLabel) + '</span>' +
         '<div class="vcf-timestamp-row">' +
           '<span>' + escHtml(tsText) + '</span>' +
-          '<button class="vcf-copy-btn" onclick="vcfCopyTimestamp(this,\'' + escHtml(tsText) + '\')">Copy</button>' +
+          '<button class="vcf-copy-btn" data-copy-ts="' + escHtml(tsText) + '">Copy</button>' +
         '</div>' +
         (clip.hook ? '<div class="vcf-hook">\u201C' + escHtml(clip.hook) + '\u201D</div>' : '') +
         (clip.reason ? '<div class="vcf-reason">' + escHtml(clip.reason) + '</div>' : '') +
@@ -2623,16 +2624,31 @@ function vcfRenderResults(clips, isDemo) {
           '</div>' +
         '</div>' +
         '<div class="vcf-actions">' +
-          '<button class="vcf-action-btn" onclick="navigator.clipboard.writeText(\'' + hookEsc + '\')">Copy hook</button>' +
+          '<button class="vcf-action-btn" data-copy-hook="' + escHtml(clip.hook || '') + '">Copy hook</button>' +
           (isDemo
             ? '<button class="vcf-action-btn primary" disabled title="Upload a video to preview real clips">Preview</button>'
-            : '<button class="vcf-action-btn primary" onclick="vcfPreviewClip(\'' + escHtml(clip.start) + '\')">Preview</button>') +
+            : '<button class="vcf-action-btn primary" data-preview-start="' + escHtml(clip.start) + '">Preview</button>') +
           '<button class="vcf-action-btn" disabled title="Clip export isn\u2019t built yet — coming soon">Download</button>' +
         '</div>' +
       '</div>'
     );
   }).join('');
 }
+
+// Result-card buttons use data-* attributes + one delegated listener instead of
+// inline onclick strings, so clip text (AI/transcript output) never reaches a JS context.
+document.addEventListener('click', function(e) {
+  var t = e.target.closest && e.target.closest('[data-copy-ts],[data-copy-hook],[data-preview-start]');
+  if (!t) return;
+  if (t.hasAttribute('data-copy-ts')) vcfCopyTimestamp(t, t.getAttribute('data-copy-ts'));
+  else if (t.hasAttribute('data-copy-hook')) {
+    var h = t.getAttribute('data-copy-hook');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(h).then(function() { showToast('Hook copied.'); }).catch(function() { showToast('Could not copy automatically.'); });
+    } else { showToast('Copy not supported in this browser.'); }
+  }
+  else if (t.hasAttribute('data-preview-start')) vcfPreviewClip(t.getAttribute('data-preview-start'));
+});
 
 function vcfCopyTimestamp(btn, text) {
   var done = function() {
@@ -2652,7 +2668,7 @@ function vcfCopyTimestamp(btn, text) {
    UTILS (unchanged)
 ══════════════════════════════════════════════ */
 function escHtml(s) {
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 function shortenUrl(url) {
   try { var u = new URL(url); return u.hostname + (u.pathname.length > 1 ? u.pathname.slice(0,28) + (u.pathname.length > 28 ? '…' : '') : ''); }
@@ -2982,7 +2998,7 @@ function renderContext() {
     return;
   }
   el.innerHTML = parts.map(function(p) {
-    return '<span class="context-chip">✓ ' + p + '</span>';
+    return '<span class="context-chip">✓ ' + escHtml(p) + '</span>';
   }).join("");
 }
 
