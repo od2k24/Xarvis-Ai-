@@ -1507,39 +1507,11 @@
     </div>
 
     <div class="sec-lbl">Workspace</div>
-    <button class="nav-item" onclick="switchView('chat',this)">
+    <button class="nav-item active" onclick="switchView('chat',this)">
       <span class="nav-icon">◎</span> AI Advisor
-    </button>
-    <button class="nav-item active" onclick="switchView('clips',this)">
-      <span class="nav-icon">◧</span> Clip Workspace
     </button>
     <button class="nav-item" onclick="switchView('viralfinder',this)">
       <span class="nav-icon">◈</span> Viral Clip Finder
-      <span class="nav-badge">AI</span>
-    </button>
-
-    <div class="sec-lbl">Creator Tools</div>
-    <button class="nav-item" onclick="switchView('viral',this)">
-      <span class="nav-icon">⚡</span> Viral Studio
-    </button>
-    <button class="nav-item" onclick="switchView('postnext',this)">
-      <span class="nav-icon">◈</span> Post Next AI
-    </button>
-    <button class="nav-item" onclick="switchView('calendar',this)">
-      <span class="nav-icon">▦</span> 7-Day Calendar
-    </button>
-    <button class="nav-item" onclick="switchView('feedback',this)">
-      <span class="nav-icon">↗</span> Feedback AI
-    </button>
-
-    <div class="sec-lbl">Intelligence</div>
-    <button class="nav-item" onclick="switchView('agent',this)">
-      <span class="nav-icon">◐</span> Agent Mode
-    </button>
-
-    <div class="sec-lbl">Profile</div>
-    <button class="nav-item" onclick="switchView('memory',this)">
-      <span class="nav-icon">◫</span> My Memory
     </button>
 
     <div class="sidebar-footer">
@@ -1553,7 +1525,7 @@
       <button id="menu-btn" onclick="openSidebar()">☰</button>
       <span class="tb-breadcrumb">Xarvis AI</span>
       <span class="tb-sep">›</span>
-      <span class="tb-title" id="topbar-title">Clip Workspace</span>
+      <span class="tb-title" id="topbar-title">AI Advisor</span>
       <div class="tb-pill">
         <div class="live-dot"></div>
         Online
@@ -1563,7 +1535,7 @@
     <div id="content">
 
       <!-- ══ CHAT ══ -->
-      <div id="view-chat" class="view">
+      <div id="view-chat" class="view active">
         <div id="chat-messages">
           <div class="msg ai msg-welcome">
             <div class="msg-avatar">✦</div>
@@ -1582,38 +1554,6 @@
         </div>
       </div>
 
-      <!-- ══ CLIP WORKSPACE ══ -->
-      <div id="view-clips" class="view active">
-        <div id="clips-projects">
-          <div class="cp-header">
-            <span class="cp-header-title">Projects</span>
-            <button class="cp-add-btn" onclick="openProjModal()" title="New project">+</button>
-          </div>
-          <div id="projects-list"></div>
-          <div class="cp-all-clips">
-            <button class="project-item" id="all-clips-btn" onclick="selectProject('__all__',this)" style="border-radius:8px;width:100%">
-              <span class="project-icon">◧</span>
-              <span class="project-name">All clips</span>
-            </button>
-          </div>
-        </div>
-
-        <div id="clips-main">
-          <div id="clips-toolbar">
-            <div class="ct-project-name" id="ct-project-name">All clips</div>
-            <div id="clips-filter-row">
-              <button class="filter-pill active" onclick="setFilter('all',this)">All</button>
-              <button class="filter-pill" onclick="setFilter('find',this)">To Find</button>
-              <button class="filter-pill" onclick="setFilter('review',this)">Reviewing</button>
-              <button class="filter-pill" onclick="setFilter('edit',this)">Editing</button>
-              <button class="filter-pill" onclick="setFilter('posted',this)">Posted</button>
-            </div>
-            <button class="btn btn-ghost btn-sm" onclick="openClipModal()">+ Add Clip</button>
-          </div>
-          <div id="clips-grid"></div>
-        </div>
-      </div>
-
       <!-- ══ VIRAL CLIP FINDER — PREMIUM ══ -->
       <div id="view-viralfinder" class="view">
         <div class="tool-view" style="max-width:1040px">
@@ -1621,35 +1561,13 @@
           <div class="vcf-hero">
             <div class="vcf-hero-eyebrow"><span class="live-dot"></span> AI finds your best moments automatically</div>
             <h1>Turn one long video into <span class="grad">your next viral clips</span></h1>
-            <p>Upload a podcast, stream, or talk. Xarvis transcribes it, reads the room, and hands you the exact moments worth cutting — scored, explained, and ready to post.</p>
+            <p>Paste a YouTube link to a podcast, stream, or talk. Xarvis transcribes it, reads the room, and hands you the exact moments worth cutting — scored, explained, and ready to post.</p>
           </div>
 
-          <div class="vcf-source-tabs">
-            <button class="vcf-tab active" id="vcf-tab-upload" onclick="vcfSelectTab('upload')">⤒ Upload video</button>
-            <button class="vcf-tab" id="vcf-tab-youtube" onclick="vcfSelectTab('youtube')">▶ Paste YouTube link</button>
-          </div>
 
           <div class="vcf-upload-card" id="vcf-upload-card">
 
-            <div id="vcf-panel-upload">
-              <label id="vcf-dropzone" for="vcf-file-input">
-                <input type="file" id="vcf-file-input" accept="video/*,.mp4,.mov,.avi,.mkv,.webm,.m4v" onchange="vcfFileChosen(this)" hidden />
-                <div class="vcf-dropzone-icon">⤒</div>
-                <div class="vcf-dropzone-title" id="vcf-dropzone-title">Drop your video, or <span>browse files</span></div>
-                <div class="vcf-dropzone-sub">MP4, MOV, AVI, MKV, or WEBM · up to 200MB</div>
-              </label>
-
-              <div class="vcf-preview-row" id="vcf-preview-row">
-                <video id="vcf-preview-video" muted></video>
-                <div class="vcf-preview-meta">
-                  <div class="vcf-preview-name" id="vcf-preview-name">video.mp4</div>
-                  <div class="vcf-preview-info" id="vcf-preview-info">—</div>
-                </div>
-                <button class="vcf-preview-remove" id="vcf-preview-remove" title="Remove">✕</button>
-              </div>
-            </div>
-
-            <div id="vcf-panel-youtube" style="display:none">
+            <div id="vcf-panel-youtube">
               <div class="vcf-yt-input-row">
                 <span class="vcf-yt-input-icon">▶</span>
                 <input class="field" id="vcf-youtube-input" placeholder="https://youtube.com/watch?v=…" oninput="vcfYoutubeInputChanged()" onpaste="setTimeout(vcfYoutubeInputChanged, 0)" />
@@ -1658,8 +1576,6 @@
             </div>
 
             <div class="vcf-meta-row">
-              <span>⏱ Est. 1–4 min processing</span>
-              <span>◎ Private — deleted after analysis</span>
               <span>⚡ Powered by Groq</span>
             </div>
 
@@ -1684,251 +1600,16 @@
             <div class="vcf-results-head">
               <div class="vcf-results-title" id="vcf-results-title">See what Xarvis finds <span class="vcf-sample-badge">Example output</span></div>
             </div>
-            <div class="vcf-local-preview" id="vcf-local-preview-wrap">
-              <video id="vcf-local-preview-video" controls></video>
-            </div>
             <div id="vcf-results"></div>
           </div>
 
         </div>
       </div>
 
-      <div id="view-viral" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">⚡ Viral Content Generator</div>
-            <div class="tool-subtitle">Drop your idea — get a hook, full script, title options, and thumbnail concept engineered for retention.</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Your Idea</div>
-            <textarea id="viral-idea" class="field" rows="3"
-              placeholder="e.g. 'I tried eating one meal a day for 30 days'"></textarea>
-          </div>
-          <div class="card">
-            <div class="card-label">Format</div>
-            <div class="format-pills" id="format-pills">
-              <div class="pill active" onclick="selectPill(this,'format-pills')">YouTube Shorts</div>
-              <div class="pill" onclick="selectPill(this,'format-pills')">TikTok</div>
-              <div class="pill" onclick="selectPill(this,'format-pills')">Instagram Reels</div>
-              <div class="pill" onclick="selectPill(this,'format-pills')">YouTube Long-form</div>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="runViral()" id="viral-btn">⚡ Generate Content Package</button>
-          <div id="viral-output" class="output-box empty">Your viral content package will appear here…</div>
-        </div>
-      </div>
-
-      <!-- ══ POST NEXT ══ -->
-      <div id="view-postnext" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">◈ Post Next — AI Picks For You</div>
-            <div class="tool-subtitle">Stop guessing. Xarvis picks the single idea most likely to go viral for your niche right now.</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Your Context</div>
-            <div class="field-row">
-              <input id="postnext-niche" class="field" style="flex:1" placeholder="Your niche (e.g. fitness, finance, tech)" />
-              <input id="postnext-goal" class="field" style="flex:1" placeholder="Your goal (e.g. grow fast, monetize)" />
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="runPostNext()" id="postnext-btn">◈ Tell Me What To Post</button>
-          <div id="postnext-output" class="output-box empty">Your top post idea will appear here…</div>
-        </div>
-      </div>
-
-      <!-- ══ CALENDAR ══ -->
-      <div id="view-calendar" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">▦ 7-Day Content Calendar</div>
-            <div class="tool-subtitle">A full week of content — topics, angles, and hooks. Done in 30 seconds.</div>
-          </div>
-          <div class="card">
-            <div class="field-row">
-              <input id="cal-niche" class="field" style="flex:1" placeholder="Niche (e.g. personal finance)" />
-              <input id="cal-platform" class="field" style="flex:1" placeholder="Platform (e.g. YouTube Shorts)" />
-            </div>
-            <input id="cal-goal" class="field" placeholder="Goal for the week (optional)" />
-          </div>
-          <button class="btn btn-primary" onclick="runCalendar()" id="cal-btn">▦ Generate My Week</button>
-          <div id="cal-output" class="output-box empty">Your 7-day calendar will appear here…</div>
-        </div>
-      </div>
-
-      <!-- ══ FEEDBACK ══ -->
-      <div id="view-feedback" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">↗ Feedback Analyzer</div>
-            <div class="tool-subtitle">Paste any idea or script — get a virality score, every weak point identified, and how to fix it.</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Your Idea or Script</div>
-            <textarea id="feedback-idea" class="field" rows="6"
-              placeholder="Paste your idea, hook, or full script here…"></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="runFeedback()" id="feedback-btn">↗ Analyze My Content</button>
-          <div id="feedback-output" class="output-box empty">Virality score and detailed feedback will appear here…</div>
-        </div>
-      </div>
-
-      <!-- ══ AGENT MODE ══ -->
-      <div id="view-agent" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">◐ Agent Mode — Full Planning</div>
-            <div class="tool-subtitle">Give Xarvis a big goal. Get a complete phased execution roadmap — like having a co-founder who never sleeps.</div>
-          </div>
-          <div class="card">
-            <div class="card-label">Your Big Goal</div>
-            <textarea id="agent-goal" class="field" rows="3"
-              placeholder="e.g. 'Build a content business from zero' · 'Hit 100k in 90 days'"></textarea>
-          </div>
-          <button class="btn btn-primary" onclick="runAgent()" id="agent-btn">◐ Build My Execution Plan</button>
-          <div id="agent-output" class="output-box empty">Your full roadmap will appear here…</div>
-        </div>
-      </div>
-
-      <!-- ══ MEMORY ══ -->
-      <div id="view-memory" class="view">
-        <div class="tool-view">
-          <div class="tool-header">
-            <div class="tool-title">◫ My Memory — Creator Profile</div>
-            <div class="tool-subtitle">Set your context once. Every tool personalizes to your niche, platform, and goals.</div>
-          </div>
-          <div class="card">
-            <div class="memory-grid">
-              <div>
-                <div class="card-label">Your Niche</div>
-                <input id="mem-niche" class="field" placeholder="e.g. fitness, finance, tech" />
-              </div>
-              <div>
-                <div class="card-label">Main Platform</div>
-                <select id="mem-platform" class="field">
-                  <option>YouTube Shorts</option>
-                  <option>TikTok</option>
-                  <option>Instagram Reels</option>
-                  <option>YouTube Long-form</option>
-                  <option>All Platforms</option>
-                </select>
-              </div>
-              <div>
-                <div class="card-label">Current Goal</div>
-                <input id="mem-goal" class="field" placeholder="e.g. Hit 10k subscribers" />
-              </div>
-              <div>
-                <div class="card-label">Content Tone</div>
-                <select id="mem-tone" class="field">
-                  <option>Motivational</option>
-                  <option>Educational</option>
-                  <option>Entertainment</option>
-                  <option>Documentary</option>
-                  <option>Storytelling</option>
-                  <option>Comedy</option>
-                </select>
-              </div>
-            </div>
-          </div>
-          <button class="btn btn-primary" onclick="saveMemory()">Save My Profile</button>
-          <div style="margin-top:22px">
-            <div class="card-label">Active Context</div>
-            <div id="active-context" style="margin-top:10px;min-height:32px"></div>
-          </div>
-        </div>
-      </div>
 
     </div><!-- /content -->
   </div><!-- /main -->
 </div><!-- /app -->
-
-<!-- ══ ADD CLIP MODAL ══ -->
-<div id="clip-modal-overlay">
-  <div id="clip-modal">
-    <div class="modal-title">Add Clip</div>
-
-    <div class="modal-field-group">
-      <label class="modal-label">Platform</label>
-      <div class="platform-select-row" id="platform-select-row">
-        <button class="platform-btn active" onclick="selectPlatformBtn(this,'youtube')">▶ YouTube</button>
-        <button class="platform-btn" onclick="selectPlatformBtn(this,'tiktok')">♪ TikTok</button>
-        <button class="platform-btn" onclick="selectPlatformBtn(this,'instagram')">◉ Instagram</button>
-        <button class="platform-btn" onclick="selectPlatformBtn(this,'other')">✦ Other</button>
-      </div>
-    </div>
-
-    <div class="modal-field-group">
-      <label class="modal-label">URL</label>
-      <input id="clip-url-input" class="field" type="url" placeholder="https://..." />
-    </div>
-
-    <div class="modal-field-group">
-      <label class="modal-label">Title / Description</label>
-      <input id="clip-title-input" class="field" placeholder="What's this clip about?" />
-    </div>
-
-    <div class="modal-field-group">
-      <label class="modal-label">Notes (optional)</label>
-      <textarea id="clip-note-input" class="field" rows="2" placeholder="Ideas, timestamps, context…"></textarea>
-    </div>
-
-    <div class="modal-field-group">
-      <label class="modal-label">Tags (comma-separated)</label>
-      <input id="clip-tags-input" class="field" placeholder="hook, fitness, trending" />
-    </div>
-
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeClipModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveClip()">Add Clip</button>
-    </div>
-  </div>
-</div>
-
-<!-- ══ NEW PROJECT MODAL ══ -->
-<div id="proj-modal-overlay">
-  <div id="proj-modal">
-    <div class="modal-title">New Project</div>
-    <div class="modal-field-group">
-      <label class="modal-label">Project Name</label>
-      <input id="proj-name-input" class="field" placeholder="e.g. Weekly Fitness Series, Client — Nike" />
-    </div>
-    <div class="modal-field-group">
-      <label class="modal-label">Icon (emoji)</label>
-      <input id="proj-icon-input" class="field" placeholder="📁" maxlength="2" style="font-size:20px;letter-spacing:4px;" />
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeProjModal()">Cancel</button>
-      <button class="btn btn-primary" onclick="saveProject()">Create</button>
-    </div>
-  </div>
-</div>
-
-<!-- ══ AI ASSIST DRAWER ══ -->
-<div id="ai-drawer">
-  <div class="drawer-header">
-    <div class="drawer-title">✦ AI Assist</div>
-    <button class="drawer-close" onclick="closeAiDrawer()">✕</button>
-  </div>
-  <div class="drawer-body">
-    <div class="ai-context-label">Working on</div>
-    <div class="ai-context-title" id="drawer-clip-title">—</div>
-    <div class="ai-quick-btns">
-      <button class="ai-quick-btn" onclick="aiAssist('hooks')">
-        <span class="ai-quick-btn-icon">🪝</span> Generate 5 hooks
-      </button>
-      <button class="ai-quick-btn" onclick="aiAssist('titles')">
-        <span class="ai-quick-btn-icon">📝</span> Suggest titles
-      </button>
-      <button class="ai-quick-btn" onclick="aiAssist('captions')">
-        <span class="ai-quick-btn-icon">💬</span> Write captions
-      </button>
-      <button class="ai-quick-btn" onclick="aiAssist('ideas')">
-        <span class="ai-quick-btn-icon">💡</span> Brainstorm clip ideas
-      </button>
-    </div>
-    <div id="drawer-output" class="drawer-output empty">Choose an action above to get AI suggestions for this clip.</div>
-  </div>
-</div>
 
 <div id="toast"></div>
 
@@ -1942,276 +1623,7 @@ var API_BASE = (location.hostname === "localhost" || location.hostname === "127.
 /* ══════════════════════════════════════════════
    EXISTING STATE (unchanged)
 ══════════════════════════════════════════════ */
-var userMemory = {};
 var chatHistory = [];
-var selectedFormat = "YouTube Shorts";
-
-(function() {
-  try {
-    var s = localStorage.getItem("xarvis_memory");
-    if (s) {
-      userMemory = JSON.parse(s);
-      var set = function(id, val) { var el = document.getElementById(id); if (el && val) el.value = val; };
-      set("mem-niche", userMemory.niche);
-      set("mem-platform", userMemory.platform);
-      set("mem-goal", userMemory.goal);
-      set("mem-tone", userMemory.tone);
-      renderContext();
-    }
-  } catch(e) {}
-})();
-
-/* ══════════════════════════════════════════════
-   CLIP WORKSPACE STATE (unchanged)
-══════════════════════════════════════════════ */
-var CW = {
-  projects: [],
-  clips: [],
-  activeProject: '__all__',
-  activeFilter: 'all',
-  activeClipId: null,
-  newClipPlatform: 'youtube'
-};
-
-var PLATFORM_ICONS = { youtube: '▶', tiktok: '♪', instagram: '◉', other: '✦' };
-
-function cwSave() {
-  try { localStorage.setItem('xarvis_clips_v1', JSON.stringify({ projects: CW.projects, clips: CW.clips })); } catch(e) {}
-}
-function cwLoad() {
-  try {
-    var raw = localStorage.getItem('xarvis_clips_v1');
-    if (!raw) return;
-    var data = JSON.parse(raw);
-    CW.projects = data.projects || [];
-    CW.clips = data.clips || [];
-  } catch(e) {}
-}
-
-function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
-
-function openProjModal() {
-  document.getElementById('proj-name-input').value = '';
-  document.getElementById('proj-icon-input').value = '';
-  document.getElementById('proj-modal-overlay').classList.add('open');
-  setTimeout(function(){ document.getElementById('proj-name-input').focus(); }, 80);
-}
-function closeProjModal() { document.getElementById('proj-modal-overlay').classList.remove('open'); }
-
-function saveProject() {
-  var name = document.getElementById('proj-name-input').value.trim();
-  if (!name) { showToast('Enter a project name.'); return; }
-  var icon = document.getElementById('proj-icon-input').value.trim() || '📁';
-  var proj = { id: uid(), name: name, icon: icon };
-  CW.projects.push(proj);
-  cwSave();
-  closeProjModal();
-  renderProjects();
-  selectProject(proj.id, null);
-}
-
-function renderProjects() {
-  var list = document.getElementById('projects-list');
-  list.innerHTML = '';
-  CW.projects.forEach(function(p) {
-    var count = CW.clips.filter(function(c){ return c.projectId === p.id; }).length;
-    var btn = document.createElement('button');
-    btn.className = 'project-item' + (CW.activeProject === p.id ? ' active' : '');
-    btn.dataset.pid = p.id;
-    btn.innerHTML =
-      '<span class="project-icon">' + p.icon + '</span>' +
-      '<span class="project-name">' + escHtml(p.name) + '</span>' +
-      '<span class="project-count">' + count + '</span>';
-    btn.onclick = function(){ selectProject(p.id, btn); };
-    list.appendChild(btn);
-  });
-  var allBtn = document.getElementById('all-clips-btn');
-  if (allBtn) allBtn.className = 'project-item' + (CW.activeProject === '__all__' ? ' active' : '');
-}
-
-function selectProject(id, btn) {
-  CW.activeProject = id;
-  renderProjects();
-  var nameEl = document.getElementById('ct-project-name');
-  if (id === '__all__') {
-    nameEl.textContent = 'All clips';
-  } else {
-    var p = CW.projects.find(function(x){ return x.id === id; });
-    nameEl.textContent = p ? p.name : 'Project';
-  }
-  renderClips();
-}
-
-function openClipModal() {
-  document.getElementById('clip-url-input').value = '';
-  document.getElementById('clip-title-input').value = '';
-  document.getElementById('clip-note-input').value = '';
-  document.getElementById('clip-tags-input').value = '';
-  document.querySelectorAll('.platform-btn').forEach(function(b){ b.classList.remove('active'); });
-  document.querySelector('.platform-btn').classList.add('active');
-  CW.newClipPlatform = 'youtube';
-  document.getElementById('clip-modal-overlay').classList.add('open');
-  setTimeout(function(){ document.getElementById('clip-url-input').focus(); }, 80);
-}
-function closeClipModal() { document.getElementById('clip-modal-overlay').classList.remove('open'); }
-
-function selectPlatformBtn(el, platform) {
-  document.querySelectorAll('.platform-btn').forEach(function(b){ b.classList.remove('active'); });
-  el.classList.add('active');
-  CW.newClipPlatform = platform;
-}
-
-function saveClip() {
-  var url   = document.getElementById('clip-url-input').value.trim();
-  var title = document.getElementById('clip-title-input').value.trim();
-  if (!title && !url) { showToast('Add a URL or title.'); return; }
-  var note  = document.getElementById('clip-note-input').value.trim();
-  var rawTags = document.getElementById('clip-tags-input').value;
-  var tags  = rawTags.split(',').map(function(t){ return t.trim(); }).filter(Boolean);
-
-  var clip = {
-    id: uid(),
-    projectId: CW.activeProject === '__all__' ? (CW.projects[0] ? CW.projects[0].id : '__none__') : CW.activeProject,
-    title: title || url,
-    url: url,
-    platform: CW.newClipPlatform,
-    note: note,
-    tags: tags,
-    status: 'find',
-    createdAt: Date.now()
-  };
-  CW.clips.push(clip);
-  cwSave();
-  closeClipModal();
-  renderProjects();
-  renderClips();
-  showToast('Clip saved.');
-}
-
-function setClipStatus(clipId, status) {
-  var clip = CW.clips.find(function(c){ return c.id === clipId; });
-  if (!clip) return;
-  clip.status = status;
-  cwSave();
-  renderClips();
-}
-
-function deleteClip(clipId) {
-  if (!confirm('Delete this clip?')) return;
-  CW.clips = CW.clips.filter(function(c){ return c.id !== clipId; });
-  cwSave();
-  renderProjects();
-  renderClips();
-}
-
-function setFilter(f, btn) {
-  CW.activeFilter = f;
-  document.querySelectorAll('.filter-pill').forEach(function(p){ p.classList.remove('active'); });
-  if (btn) btn.classList.add('active');
-  renderClips();
-}
-
-function getVisibleClips() {
-  return CW.clips.filter(function(c) {
-    var projMatch = CW.activeProject === '__all__' || c.projectId === CW.activeProject;
-    var filterMatch = CW.activeFilter === 'all' || c.status === CW.activeFilter;
-    return projMatch && filterMatch;
-  });
-}
-
-var STATUS_LABELS = { find: 'To Find', review: 'Reviewing', edit: 'Editing', posted: 'Posted' };
-
-function renderClips() {
-  var grid = document.getElementById('clips-grid');
-  var clips = getVisibleClips();
-
-  if (!clips.length) {
-    grid.innerHTML =
-      '<div class="clips-empty">' +
-        '<div class="clips-empty-icon">◧</div>' +
-        '<div class="clips-empty-title">' + (CW.activeFilter === 'all' ? 'No clips yet' : 'Nothing here') + '</div>' +
-        '<div class="clips-empty-sub">' +
-          (CW.activeFilter === 'all'
-            ? 'Click "+ Add Clip" to save your first YouTube, TikTok, or Instagram link.'
-            : 'No clips with this status. Move some clips here using the status track.') +
-        '</div>' +
-      '</div>';
-    return;
-  }
-
-  grid.innerHTML = '';
-  clips.forEach(function(clip) {
-    var card = document.createElement('div');
-    card.className = 'clip-card';
-    card.dataset.id = clip.id;
-
-    var tagsHtml = clip.tags.length
-      ? '<div class="clip-tags">' + clip.tags.map(function(t){ return '<span class="clip-tag">' + escHtml(t) + '</span>'; }).join('') + '</div>'
-      : '';
-
-    var noteHtml = clip.note ? '<div class="clip-note">' + escHtml(clip.note) + '</div>' : '';
-
-    var urlHtml = clip.url
-      ? '<div class="clip-url"><a href="' + escHtml(clip.url) + '" target="_blank" rel="noopener">' + escHtml(shortenUrl(clip.url)) + '</a></div>'
-      : '';
-
-    var statusTrack = ['find','review','edit','posted'].map(function(s) {
-      return '<button class="status-step' + (clip.status === s ? ' active' : '') + '" data-s="' + s + '" ' +
-        'onclick="setClipStatus(\'' + clip.id + '\',\'' + s + '\')" title="' + STATUS_LABELS[s] + '">' +
-        STATUS_LABELS[s] + '</button>';
-    }).join('');
-
-    card.innerHTML =
-      '<div class="clip-card-top">' +
-        '<div class="clip-platform-badge">' + (PLATFORM_ICONS[clip.platform] || '✦') + '</div>' +
-        '<div class="clip-title">' + escHtml(clip.title) + '</div>' +
-        '<button class="clip-menu-btn" onclick="openAiDrawer(\'' + clip.id + '\')" title="AI Assist">✦</button>' +
-        '<button class="clip-menu-btn" onclick="deleteClip(\'' + clip.id + '\')" title="Delete">✕</button>' +
-      '</div>' +
-      urlHtml +
-      noteHtml +
-      '<div class="clip-status-track">' + statusTrack + '</div>' +
-      tagsHtml;
-
-    grid.appendChild(card);
-  });
-}
-
-function openAiDrawer(clipId) {
-  CW.activeClipId = clipId;
-  var clip = CW.clips.find(function(c){ return c.id === clipId; });
-  document.getElementById('drawer-clip-title').textContent = clip ? clip.title : '—';
-  document.getElementById('drawer-output').className = 'drawer-output empty';
-  document.getElementById('drawer-output').textContent = 'Choose an action above to get AI suggestions for this clip.';
-  document.getElementById('ai-drawer').classList.add('open');
-}
-function closeAiDrawer() { document.getElementById('ai-drawer').classList.remove('open'); }
-
-function aiAssist(type) {
-  var clip = CW.clips.find(function(c){ return c.id === CW.activeClipId; });
-  if (!clip) return;
-
-  var prompts = {
-    hooks: 'Generate 5 scroll-stopping hooks for a ' + clip.platform + ' clip titled: "' + clip.title + '". Each hook should be one punchy sentence under 10 words. Format as a numbered list.',
-    titles: 'Suggest 5 click-worthy titles for a ' + clip.platform + ' clip about: "' + clip.title + '". Make them curiosity-driven and platform-optimized.',
-    captions: 'Write 3 caption options for a ' + clip.platform + ' post about: "' + clip.title + '". Include emojis and a call to action.',
-    ideas: 'Brainstorm 5 related clip ideas that could follow "' + clip.title + '" on ' + clip.platform + '. Focus on what\'s trending and what the audience would watch next.'
-  };
-
-  var out = document.getElementById('drawer-output');
-  out.className = 'drawer-output streaming';
-  out.textContent = '';
-
-  apiCall('/api/chat', { message: prompts[type], history: [], systemPrompt: 'You are Xarvis, an expert content strategist. Be specific, punchy, and immediately useful. No fluff.' })
-    .then(function(data) {
-      out.className = 'drawer-output active';
-      out.textContent = extractText(data);
-    })
-    .catch(function(err) {
-      out.className = 'drawer-output';
-      out.textContent = '⚠️ Could not reach AI. ' + err.message;
-    });
-}
 
 /* ══════════════════════════════════════════════
    VIRAL CLIP FINDER — REWIRED
@@ -2220,9 +1632,8 @@ function aiAssist(type) {
    before the first real submission.
 ══════════════════════════════════════════════ */
 var VCF = {
-  activeTab: 'upload',
-  file: null,
   youtubeUrl: '',
+  submittedUrl: '',
   jobId: null,
   pollTimer: null,
   pollAttempts: 0,
@@ -2234,7 +1645,6 @@ var VCF = {
 // only ever enables for a link the backend will actually accept.
 var YOUTUBE_URL_PATTERN = /^(https?:\/\/)?(www\.)?(youtube\.com\/(watch\?v=|shorts\/|live\/)|youtu\.be\/)[\w-]{6,}/i;
 
-var VCF_UPLOAD_STAGES = ['validating', 'extracting_audio', 'transcribing', 'analyzing', 'generating_hooks'];
 var VCF_YOUTUBE_STAGES = ['retrieving_video', 'validating', 'extracting_audio', 'transcribing', 'analyzing', 'generating_hooks'];
 
 var VCF_STAGE_LABELS = {
@@ -2268,22 +1678,8 @@ var VCF_DEMO_CLIPS = [
     attention_score: 83, confidence: 88 },
 ];
 
-function vcfSelectTab(tab) {
-  VCF.activeTab = tab;
-  document.getElementById('vcf-tab-upload').classList.toggle('active', tab === 'upload');
-  document.getElementById('vcf-tab-youtube').classList.toggle('active', tab === 'youtube');
-  document.getElementById('vcf-panel-upload').style.display = tab === 'upload' ? '' : 'none';
-  document.getElementById('vcf-panel-youtube').style.display = tab === 'youtube' ? '' : 'none';
-  vcfRefreshSubmitState();
-}
-
 function vcfRefreshSubmitState() {
-  var btn = document.getElementById('vcf-submit-btn');
-  if (VCF.activeTab === 'youtube') {
-    btn.disabled = !YOUTUBE_URL_PATTERN.test(VCF.youtubeUrl.trim());
-  } else {
-    btn.disabled = !VCF.file;
-  }
+  document.getElementById('vcf-submit-btn').disabled = !YOUTUBE_URL_PATTERN.test(VCF.youtubeUrl.trim());
 }
 
 function vcfYoutubeInputChanged() {
@@ -2309,69 +1705,14 @@ function vcfYoutubeInputChanged() {
   vcfRefreshSubmitState();
 }
 
-var VCF_SUPPORTED_EXTENSIONS = ['.mp4', '.mov', '.avi', '.mkv', '.webm', '.m4v'];
-
-function vcfFileChosen(input) {
-  var file = input.files && input.files[0];
-  if (!file) return;
-
-  var name = file.name || '';
-  var ext = name.slice(name.lastIndexOf('.')).toLowerCase();
-  var looksLikeVideoByMime = file.type && file.type.indexOf('video/') === 0;
-  var looksLikeVideoByExt = VCF_SUPPORTED_EXTENSIONS.indexOf(ext) !== -1;
-
-  // Some browsers report an empty MIME type for less common containers
-  // (.mkv especially, sometimes .avi) — trust the extension in that case
-  // rather than rejecting a genuinely valid file.
-  if (!looksLikeVideoByMime && !looksLikeVideoByExt) {
-    showToast('"' + file.name + '" isn\u2019t a supported video file — use MP4, MOV, AVI, MKV, or WEBM.');
-    input.value = '';
-    return;
-  }
-
-  VCF.file = file;
-  document.getElementById('vcf-dropzone').style.display = 'none';
-  var row = document.getElementById('vcf-preview-row');
-  row.classList.add('active');
-  var video = document.getElementById('vcf-preview-video');
-  video.src = URL.createObjectURL(file);
-  document.getElementById('vcf-preview-name').textContent = file.name;
-  document.getElementById('vcf-preview-info').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
-  vcfRefreshSubmitState();
-}
-
-function vcfRemoveFile() {
-  VCF.file = null;
-  document.getElementById('vcf-file-input').value = '';
-  document.getElementById('vcf-preview-row').classList.remove('active');
-  document.getElementById('vcf-dropzone').style.display = '';
-  vcfRefreshSubmitState();
-}
-
-(function vcfWireDropzone() {
-  document.addEventListener('DOMContentLoaded', function() {
-    var zone = document.getElementById('vcf-dropzone');
-    if (zone) {
-      ['dragenter', 'dragover'].forEach(function(evt) {
-        zone.addEventListener(evt, function(e) { e.preventDefault(); zone.classList.add('dragover'); });
-      });
-      ['dragleave', 'drop'].forEach(function(evt) {
-        zone.addEventListener(evt, function(e) { e.preventDefault(); zone.classList.remove('dragover'); });
-      });
-      zone.addEventListener('drop', function(e) {
-        var file = e.dataTransfer.files && e.dataTransfer.files[0];
-        if (!file) return;
-        document.getElementById('vcf-file-input').files = e.dataTransfer.files;
-        vcfFileChosen(document.getElementById('vcf-file-input'));
-      });
-    }
-    var removeBtn = document.getElementById('vcf-preview-remove');
-    if (removeBtn) removeBtn.addEventListener('click', vcfRemoveFile);
-
-    // Render sample/demo cards immediately so the results area is never empty.
-    vcfRenderResults(VCF_DEMO_CLIPS, true);
+// Sample cards are clearly labelled "Example output" and are replaced by real results.
+document.addEventListener('DOMContentLoaded', function() {
+  vcfRenderResults(VCF_DEMO_CLIPS, true);
+  var yt = document.getElementById('vcf-youtube-input');
+  if (yt) yt.addEventListener('keydown', function(e) {
+    if (e.key === 'Enter' && !document.getElementById('vcf-submit-btn').disabled) vcfSubmit();
   });
-})();
+});
 
 function vcfShowError(msg) {
   var el = document.getElementById('vcf-error');
@@ -2413,81 +1754,35 @@ function vcfSetStage(stage) {
 
 function vcfSubmit() {
   var submitBtn = document.getElementById('vcf-submit-btn');
+  var url = VCF.youtubeUrl.trim();
+  if (!YOUTUBE_URL_PATTERN.test(url)) { showToast('Paste a valid YouTube link first.'); return; }
 
-  if (VCF.activeTab === 'youtube') {
-    var url = VCF.youtubeUrl.trim();
-    if (!YOUTUBE_URL_PATTERN.test(url)) { showToast('Paste a valid YouTube link first.'); return; }
-
-    console.log('[VCF] submit → YouTube URL:', url, 'to', API_BASE + '/api/clips/from-url');
-    VCF.stageOrder = VCF_YOUTUBE_STAGES;
-    vcfClearError();
-    vcfBuildStageTrack();
-    submitBtn.disabled = true;
-    document.getElementById('vcf-progress-card').style.display = '';
-    VCF.pollAttempts = 0;
-    vcfSetStage(VCF.stageOrder[0]);
-
-    fetch(API_BASE + '/api/clips/from-url', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ url: url })
-    })
-      .then(function(r) {
-        console.log('[VCF] from-url response status:', r.status);
-        return r.json().catch(function() {
-          throw new Error('Server returned a non-JSON response (HTTP ' + r.status + '). Check that the backend is deployed and reachable at ' + API_BASE + '.');
-        });
-      })
-      .then(function(d) {
-        console.log('[VCF] from-url response body:', d);
-        if (!d.success) throw new Error(d.error || 'Could not start processing that link.');
-        VCF.jobId = d.jobId;
-        vcfPoll();
-      })
-      .catch(function(err) {
-        console.error('[VCF] from-url failed:', err);
-        vcfShowError(err.message);
-        document.getElementById('vcf-progress-card').style.display = 'none';
-        submitBtn.disabled = false;
-      });
-    return;
-  }
-
-  // Upload tab
-  if (!VCF.file) { showToast('Choose a video file first.'); return; }
-  console.log('[VCF] submit → uploading', VCF.file.name, (VCF.file.size / 1024 / 1024).toFixed(1) + 'MB to', API_BASE + '/api/clips/upload');
-  VCF.stageOrder = VCF_UPLOAD_STAGES;
+  VCF.submittedUrl = url;
+  VCF.stageOrder = VCF_YOUTUBE_STAGES;
   vcfClearError();
+  vcfBuildStageTrack();
   submitBtn.disabled = true;
   document.getElementById('vcf-progress-card').style.display = '';
   VCF.pollAttempts = 0;
+  vcfSetStage(VCF.stageOrder[0]);
 
-  // Real state: the browser is genuinely transferring bytes right now, so
-  // this isn't simulated progress — the stage track for backend processing
-  // only appears once the server has confirmed it actually has the file.
-  document.getElementById('vcf-stage-track').innerHTML = '';
-  document.getElementById('vcf-progress-sub').textContent = 'Uploading your video…';
-
-  var fd = new FormData();
-  fd.append('video', VCF.file);
-
-  fetch(API_BASE + '/api/clips/upload', { method: 'POST', body: fd })
+  fetch(API_BASE + '/api/clips/from-url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ url: url })
+  })
     .then(function(r) {
-      console.log('[VCF] upload response status:', r.status);
       return r.json().catch(function() {
-        throw new Error('Server returned a non-JSON response (HTTP ' + r.status + '). Check that the backend is deployed and reachable at ' + API_BASE + '.');
+        throw new Error('Server returned a non-JSON response (HTTP ' + r.status + '). The /api/clips/from-url route was not found at ' + API_BASE + ' — the deployed backend most likely does not include the clip pipeline.');
       });
     })
     .then(function(d) {
-      console.log('[VCF] upload response body:', d);
-      if (!d.success) throw new Error(d.error || 'Upload failed.');
+      if (!d.success) throw new Error(d.error || 'Could not start processing that link.');
       VCF.jobId = d.jobId;
-      vcfBuildStageTrack();
-      vcfSetStage(VCF.stageOrder[0]);
       vcfPoll();
     })
     .catch(function(err) {
-      console.error('[VCF] upload failed:', err);
+      console.error('[VCF] from-url failed:', err);
       vcfShowError(err.message);
       document.getElementById('vcf-progress-card').style.display = 'none';
       submitBtn.disabled = false;
@@ -2545,15 +1840,6 @@ function vcfFetchResults() {
       var titleEl = document.getElementById('vcf-results-title');
       titleEl.innerHTML = 'Your Viral Clips <span class="vcf-found-badge">' + clips.length + ' clip' + (clips.length === 1 ? '' : 's') + ' found</span>';
 
-      // Local in-browser preview: uses the file already in memory, no
-      // backend export needed. Real functionality, not a mock.
-      if (VCF.file) {
-        var previewWrap = document.getElementById('vcf-local-preview-wrap');
-        var previewVideo = document.getElementById('vcf-local-preview-video');
-        previewVideo.src = URL.createObjectURL(VCF.file);
-        previewWrap.classList.add('active');
-      }
-
       vcfRenderResults(clips, false);
     })
     .catch(function(err) {
@@ -2570,24 +1856,21 @@ function vcfTimestampSeconds(ts) {
   return parts[0] * 3600 + parts[1] * 60 + parts[2];
 }
 
+function vcfYoutubeId(url) {
+  var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/i);
+  return m ? m[1] : null;
+}
+
 function vcfPreviewClip(start) {
-  var previewWrap = document.getElementById('vcf-local-preview-wrap');
-  var previewVideo = document.getElementById('vcf-local-preview-video');
-  if (!VCF.file) {
-    showToast('Local preview needs the original upload still open in this tab.');
-    return;
-  }
-  if (!previewVideo.src) previewVideo.src = URL.createObjectURL(VCF.file);
-  previewWrap.classList.add('active');
-  previewWrap.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  previewVideo.currentTime = vcfTimestampSeconds(start);
-  previewVideo.play().catch(function() {});
+  var id = vcfYoutubeId(VCF.submittedUrl);
+  if (!id) { showToast('No YouTube video to open.'); return; }
+  window.open('https://www.youtube.com/watch?v=' + id + '&t=' + vcfTimestampSeconds(start) + 's', '_blank', 'noopener');
 }
 
 function vcfRenderResults(clips, isDemo) {
   var grid = document.getElementById('vcf-results');
   if (!clips || !clips.length) {
-    grid.innerHTML = '<div class="vcf-empty">No strong attention spikes found in this video. Try a different clip or a longer upload.</div>';
+    grid.innerHTML = '<div class="vcf-empty">No strong attention spikes found in this video. Try a different or longer video.</div>';
     return;
   }
 
@@ -2626,8 +1909,8 @@ function vcfRenderResults(clips, isDemo) {
         '<div class="vcf-actions">' +
           '<button class="vcf-action-btn" data-copy-hook="' + escHtml(clip.hook || '') + '">Copy hook</button>' +
           (isDemo
-            ? '<button class="vcf-action-btn primary" disabled title="Upload a video to preview real clips">Preview</button>'
-            : '<button class="vcf-action-btn primary" data-preview-start="' + escHtml(clip.start) + '">Preview</button>') +
+            ? '<button class="vcf-action-btn primary" disabled title="Run an analysis to open real clips">Open in YouTube</button>'
+            : '<button class="vcf-action-btn primary" data-preview-start="' + escHtml(clip.start) + '">Open in YouTube</button>') +
           '<button class="vcf-action-btn" disabled title="Clip export isn\u2019t built yet — coming soon">Download</button>' +
         '</div>' +
       '</div>'
@@ -2716,12 +1999,7 @@ function shortenUrl(url) {
 /* ══════════════════════════════════════════════
    NAV (unchanged)
 ══════════════════════════════════════════════ */
-var VIEW_TITLES = {
-  chat: "AI Advisor", clips: "Clip Workspace", viralfinder: "Viral Clip Finder",
-  viral: "Viral Studio", postnext: "Post Next AI",
-  calendar: "7-Day Calendar", feedback: "Feedback AI",
-  agent: "Agent Mode", memory: "My Memory"
-};
+var VIEW_TITLES = { chat: "AI Advisor", viralfinder: "Viral Clip Finder" };
 
 function switchView(name, btn) {
   document.querySelectorAll(".view").forEach(function(v) { v.classList.remove("active"); });
@@ -2732,7 +2010,6 @@ function switchView(name, btn) {
   var el = document.getElementById("topbar-title");
   if (el) el.textContent = VIEW_TITLES[name] || name;
   closeSidebar();
-  closeAiDrawer();
 }
 
 function openSidebar() {
@@ -2742,17 +2019,6 @@ function openSidebar() {
 function closeSidebar() {
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("sidebar-overlay").classList.remove("visible");
-}
-
-/* ══════════════════════════════════════════════
-   PILLS (unchanged)
-══════════════════════════════════════════════ */
-function selectPill(el, groupId) {
-  var g = document.getElementById(groupId);
-  if (!g) return;
-  g.querySelectorAll(".pill").forEach(function(p) { p.classList.remove("active"); });
-  el.classList.add("active");
-  if (groupId === "format-pills") selectedFormat = el.textContent.trim();
 }
 
 /* ══════════════════════════════════════════════
@@ -2841,10 +2107,6 @@ function sendChat() {
   sendBtn.disabled = true;
 
   var sys = ["You are Xarvis, an expert AI content strategist and growth advisor."];
-  if (userMemory.niche)    sys.push("Creator niche: " + userMemory.niche);
-  if (userMemory.platform) sys.push("Main platform: " + userMemory.platform);
-  if (userMemory.goal)     sys.push("Current goal: " + userMemory.goal);
-  if (userMemory.tone)     sys.push("Content tone: " + userMemory.tone);
   sys.push("Be concise, tactical, and actionable.");
 
   var payload = {
@@ -2871,214 +2133,9 @@ function sendChat() {
 }
 
 /* ══════════════════════════════════════════════
-   TOOL FUNCTIONS (unchanged)
-══════════════════════════════════════════════ */
-function runViral() {
-  var idea = document.getElementById("viral-idea").value.trim();
-  if (!idea) { showToast("Enter a content idea first."); return; }
-  var btn = document.getElementById("viral-btn");
-  var out = document.getElementById("viral-output");
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Generating…';
-  out.className = "output-box streaming"; out.textContent = "";
-  apiCall("/api/generate", {
-    prompt: idea, format: selectedFormat, type: "viral",
-    niche: userMemory.niche || "", goal: userMemory.goal || "",
-    tone: userMemory.tone || "", platform: userMemory.platform || selectedFormat
-  }).then(function(d) {
-    out.className = "output-box"; out.textContent = extractText(d);
-  }).catch(function(e) {
-    out.className = "output-box"; out.textContent = "⚠️ Generation failed. " + e.message;
-    showToast("Error: " + e.message);
-  }).finally(function() { btn.disabled = false; btn.innerHTML = "⚡ Generate Content Package"; });
-}
-
-function runPostNext() {
-  var niche = document.getElementById("postnext-niche").value.trim() || userMemory.niche || "";
-  var goal  = document.getElementById("postnext-goal").value.trim()  || userMemory.goal  || "";
-  if (!niche) { showToast("Enter your niche first."); return; }
-  var btn = document.getElementById("postnext-btn");
-  var out = document.getElementById("postnext-output");
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Thinking…';
-  out.className = "output-box streaming"; out.textContent = "";
-  apiCall("/api/generate", {
-    prompt: "What should I post today?", type: "postnext",
-    niche: niche, goal: goal, platform: userMemory.platform || "YouTube Shorts",
-    tone: userMemory.tone || ""
-  }).then(function(d) {
-    out.className = "output-box"; out.textContent = extractText(d);
-  }).catch(function(e) {
-    out.className = "output-box"; out.textContent = "⚠️ Failed. " + e.message;
-    showToast("Error: " + e.message);
-  }).finally(function() { btn.disabled = false; btn.innerHTML = "◈ Tell Me What To Post"; });
-}
-
-function runCalendar() {
-  var niche = document.getElementById("cal-niche").value.trim() || userMemory.niche || "";
-  var plat  = document.getElementById("cal-platform").value.trim() || userMemory.platform || "YouTube Shorts";
-  var goal  = document.getElementById("cal-goal").value.trim() || userMemory.goal || "";
-  if (!niche) { showToast("Enter your niche first."); return; }
-  var btn = document.getElementById("cal-btn");
-  var out = document.getElementById("cal-output");
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Building calendar…';
-  out.className = "output-box streaming"; out.textContent = "";
-  apiCall("/api/generate", {
-    prompt: "Generate a 7-day content calendar", type: "calendar",
-    niche: niche, platform: plat, goal: goal, tone: userMemory.tone || ""
-  }).then(function(d) {
-    out.className = "output-box"; out.textContent = extractText(d);
-  }).catch(function(e) {
-    out.className = "output-box"; out.textContent = "⚠️ Failed. " + e.message;
-    showToast("Error: " + e.message);
-  }).finally(function() { btn.disabled = false; btn.innerHTML = "▦ Generate My Week"; });
-}
-
-function runFeedback() {
-  var idea = document.getElementById("feedback-idea").value.trim();
-  if (!idea) { showToast("Paste your content first."); return; }
-  var btn = document.getElementById("feedback-btn");
-  var out = document.getElementById("feedback-output");
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Analyzing…';
-  out.className = "output-box streaming"; out.textContent = "";
-  apiCall("/api/generate", {
-    prompt: idea, type: "feedback",
-    niche: userMemory.niche || "", platform: userMemory.platform || "",
-    goal: userMemory.goal || ""
-  }).then(function(d) {
-    out.className = "output-box"; out.textContent = extractText(d);
-  }).catch(function(e) {
-    out.className = "output-box"; out.textContent = "⚠️ Failed. " + e.message;
-    showToast("Error: " + e.message);
-  }).finally(function() { btn.disabled = false; btn.innerHTML = "↗ Analyze My Content"; });
-}
-
-function runAgent() {
-  var goal = document.getElementById("agent-goal").value.trim();
-  if (!goal) { showToast("Enter your big goal first."); return; }
-  var btn = document.getElementById("agent-btn");
-  var out = document.getElementById("agent-output");
-  btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Building your roadmap…';
-  out.className = "output-box streaming"; out.textContent = "";
-  apiCall("/api/agent/plan", {
-    goal: goal, niche: userMemory.niche || "",
-    platform: userMemory.platform || "", context: userMemory
-  }).then(function(d) {
-    out.className = "output-box"; out.textContent = extractText(d);
-  }).catch(function() {
-    return apiCall("/api/generate", { prompt: goal, type: "agent_plan" });
-  }).then(function(d) {
-    if (d) { out.className = "output-box"; out.textContent = extractText(d); }
-  }).catch(function(e) {
-    out.className = "output-box"; out.textContent = "⚠️ Failed. " + e.message;
-    showToast("Error: " + e.message);
-  }).finally(function() { btn.disabled = false; btn.innerHTML = "◐ Build My Execution Plan"; });
-}
-
-function saveMemory() {
-  userMemory = {
-    niche:    document.getElementById("mem-niche").value.trim(),
-    platform: document.getElementById("mem-platform").value,
-    goal:     document.getElementById("mem-goal").value.trim(),
-    tone:     document.getElementById("mem-tone").value
-  };
-  try { localStorage.setItem("xarvis_memory", JSON.stringify(userMemory)); } catch(e) {}
-  renderContext();
-  showToast("✦ Profile saved — all tools are now personalized.");
-}
-
-function renderContext() {
-  var el = document.getElementById("active-context");
-  if (!el) return;
-  var parts = [];
-  if (userMemory.niche)    parts.push(userMemory.niche);
-  if (userMemory.platform) parts.push(userMemory.platform);
-  if (userMemory.goal)     parts.push(userMemory.goal);
-  if (userMemory.tone)     parts.push(userMemory.tone);
-  if (!parts.length) {
-    el.innerHTML = '<span style="color:var(--t3);font-size:13px;font-family:var(--font-mono)">No profile saved yet.</span>';
-    return;
-  }
-  el.innerHTML = parts.map(function(p) {
-    return '<span class="context-chip">✓ ' + escHtml(p) + '</span>';
-  }).join("");
-}
-
-/* ══════════════════════════════════════════════
-   KEYBOARD SHORTCUTS
-══════════════════════════════════════════════ */
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') {
-    closeClipModal();
-    closeProjModal();
-    closeAiDrawer();
-  }
-  if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
-    var clipView = document.getElementById('view-clips');
-    if (clipView && clipView.classList.contains('active')) {
-      e.preventDefault();
-      openClipModal();
-    }
-  }
-});
-
-document.getElementById('clip-modal-overlay').addEventListener('click', function(e) {
-  if (e.target === this) closeClipModal();
-});
-document.getElementById('proj-modal-overlay').addEventListener('click', function(e) {
-  if (e.target === this) closeProjModal();
-});
-
-/* ══════════════════════════════════════════════
    INIT
 ══════════════════════════════════════════════ */
 document.addEventListener("DOMContentLoaded", function() {
-  cwLoad();
-  renderProjects();
-  selectProject('__all__', null);
-
-  if (CW.projects.length === 0 && CW.clips.length === 0) {
-    CW.projects = [
-      { id: 'demo-1', name: 'Fitness Series', icon: '💪' },
-      { id: 'demo-2', name: 'Brand Collabs', icon: '🤝' }
-    ];
-    CW.clips = [
-      {
-        id: 'c1', projectId: 'demo-1',
-        title: '5 Mistakes beginners make in the gym',
-        url: 'https://youtube.com/shorts/example1',
-        platform: 'youtube',
-        note: 'Strong hook potential. Film near the squat rack.',
-        tags: ['hook','fitness','beginner'],
-        status: 'edit',
-        createdAt: Date.now() - 86400000
-      },
-      {
-        id: 'c2', projectId: 'demo-1',
-        title: 'Morning routine that burns 500 calories',
-        url: 'https://tiktok.com/@example/video/123',
-        platform: 'tiktok',
-        note: '',
-        tags: ['morning','calories'],
-        status: 'review',
-        createdAt: Date.now() - 43200000
-      },
-      {
-        id: 'c3', projectId: 'demo-2',
-        title: 'Nike collab unboxing — authentic reaction',
-        url: '',
-        platform: 'instagram',
-        note: 'Keep it raw and genuine. No scripted lines.',
-        tags: ['collab','brand','nike'],
-        status: 'find',
-        createdAt: Date.now() - 3600000
-      }
-    ];
-    cwSave();
-    renderProjects();
-    selectProject('__all__', null);
-  }
-
-  renderContext();
-
   fetch(API_BASE + "/api/health")
     .then(function(r) { return r.json(); })
     .then(function(d) { if (!d.ok) showToast("⚠️ Backend health check failed."); })
